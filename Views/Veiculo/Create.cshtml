@@ -1,0 +1,68 @@
+﻿@model ValidacaoCadastroVeiculo.Models.VeiculoViewModel
+
+@{
+    ViewData["Title"] = "Cadastro de Veículo";
+}
+
+<h2>Cadastro de Veículo</h2>
+
+@if (ViewBag.Sucesso != null)
+{
+    <div class="alert alert-success">@ViewBag.Sucesso</div>
+}
+
+<form asp-action="Create" method="post">
+    <div>
+        <label>Placa</label>
+        <input asp-for="Placa" class="form-control" />
+        <span asp-validation-for="Placa" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Renavam</label>
+        <input asp-for="Renavam" class="form-control" />
+        <span asp-validation-for="Renavam" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Chassi</label>
+        <input asp-for="Chassi" class="form-control" />
+        <span asp-validation-for="Chassi" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Ano de Fabricação</label>
+        <input asp-for="AnoFabricacao" class="form-control" />
+        <span asp-validation-for="AnoFabricacao" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Ano Modelo</label>
+        <input asp-for="AnoModelo" class="form-control" />
+        <span asp-validation-for="AnoModelo" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Tipo de Combustível</label>
+        <select asp-for="TipoCombustivel" asp-items="Html.GetEnumSelectList<TipoCombustivel>()" class="form-control"></select>
+        <span asp-validation-for="TipoCombustivel" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Valor do Seguro</label>
+        <input asp-for="ValorSeguro" class="form-control" />
+        <span asp-validation-for="ValorSeguro" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Nome do Proprietário</label>
+        <input asp-for="NomeProprietario" class="form-control" />
+        <span asp-validation-for="NomeProprietario" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

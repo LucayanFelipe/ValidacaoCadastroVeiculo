@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Gestão de Frotas";
+}
+
+<div class="text-center p-5 bg-light shadow rounded">
+    <h1 class="display-4 mb-4">Gestão de Frotas</h1>
+    <p class="lead mb-5">
+        Bem-vindo ao sistema de <strong>Gestão de Frotas</strong>!  
+    </p>
+
+    <div class="row justify-content-center">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Cadastro de Veículos</h5>
+                    <p class="card-text">Registre novos veículos!</p>
+                    <a asp-controller="Veiculo" asp-action="Create" class="btn btn-success w-100">Cadastrar</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Lista de veiculos</h5>
+                    <p class="card-text">Veja todos os veículos cadastrados no sistema!</p>
+                    <a asp-controller="Veiculo" asp-action="Index" class="btn btn-primary w-100">Listar Veículos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

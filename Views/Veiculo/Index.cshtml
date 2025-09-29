@@ -1,0 +1,51 @@
+﻿@model IEnumerable<ValidacaoCadastroVeiculo.Models.VeiculoViewModel>
+
+@{
+    ViewData["Title"] = "Lista de Veículos";
+}
+
+<h2>Veículos Cadastrados</h2>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">@TempData["Sucesso"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p>Nenhum veículo cadastrado ainda.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Placa</th>
+            <th>Renavam</th>
+            <th>Chassi</th>
+            <th>Ano Fabricação</th>
+            <th>Ano Modelo</th>
+            <th>Combustível</th>
+            <th>Valor Seguro</th>
+            <th>Proprietário</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.Placa</td>
+                <td>@v.Renavam</td>
+                <td>@v.Chassi</td>
+                <td>@v.AnoFabricacao</td>
+                <td>@v.AnoModelo</td>
+                <td>@v.TipoCombustivel</td>
+                <td>@(v.ValorSeguro.HasValue ? v.ValorSeguro.Value.ToString("C") : "-")</td>
+                <td>@v.NomeProprietario</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Create" class="btn btn-primary">Cadastrar Novo Veículo</a>
